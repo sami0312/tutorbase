@@ -1,0 +1,195 @@
+import { Booking, MatchRequest, MessageThread, Recording, Resource, TutorProfile } from "./types";
+
+// This file stands in for real queries against a database (see prisma/schema.prisma).
+// Swap each export for a fetch from your API/DB layer once that's wired up —
+// component code below doesn't need to change shape.
+
+export const tutor: TutorProfile = {
+  name: "Sami",
+  tutorId: "TP-2291",
+  available: true,
+  responseRate: 92,
+  subjects: ["Economics", "Statistics", "Signal Processing"],
+  hourlyRate: 34,
+  totalStudents: 11,
+  hoursTaughtThisMonth: 26,
+  incomeThisMonth: 884,
+  rating: 4.9,
+  reviewCount: 58,
+};
+
+export const bookings: Booking[] = [
+  {
+    id: "bk_1",
+    date: "2026-08-14",
+    time: "13:00",
+    studentName: "Dimitris A.",
+    studentInitials: "DA",
+    subject: "Economics",
+    level: "University",
+    type: "Weekly lesson",
+    status: "confirmed",
+    ratePerHour: 38,
+    color: "#234D3A",
+  },
+  {
+    id: "bk_2",
+    date: "2026-08-14",
+    time: "18:00",
+    studentName: "Theo B.",
+    studentInitials: "TB",
+    subject: "Maths",
+    level: "GCSE",
+    type: "One-off lesson",
+    status: "confirmed",
+    ratePerHour: 30,
+    color: "#48586B",
+  },
+  {
+    id: "bk_3",
+    date: "2026-08-17",
+    time: "18:00",
+    studentName: "Pravina S.",
+    studentInitials: "PS",
+    subject: "Economics",
+    level: "A Level",
+    type: "Weekly lesson",
+    status: "payment_scheduled",
+    ratePerHour: 32,
+    color: "#C1832B",
+  },
+  {
+    id: "bk_4",
+    date: "2026-08-18",
+    time: "17:00",
+    studentName: "Ayan S.",
+    studentInitials: "AS",
+    subject: "Maths",
+    level: "GCSE",
+    type: "Weekly lesson",
+    status: "payment_scheduled",
+    ratePerHour: 30,
+    color: "#234D3A",
+  },
+];
+
+export const messageThreads: MessageThread[] = [
+  {
+    id: "th_1",
+    contactName: "Kate",
+    relation: "Parent of Etta",
+    initials: "KT",
+    color: "#A23B2E",
+    preview: "Hi, are you still looking for a tutor?",
+    timestamp: "Today 15:36",
+    unread: 0,
+  },
+  {
+    id: "th_2",
+    contactName: "Sarah",
+    relation: "Parent of Alex",
+    initials: "SW",
+    color: "#234D3A",
+    preview: "Lesson status update",
+    timestamp: "Today 15:05",
+    unread: 0,
+  },
+  {
+    id: "th_3",
+    contactName: "Alex",
+    relation: "Student",
+    initials: "AW",
+    color: "#48586B",
+    preview: "Lesson status update",
+    timestamp: "Today 15:05",
+    unread: 1,
+  },
+  {
+    id: "th_4",
+    contactName: "Joanna",
+    relation: "Parent of Zachary",
+    initials: "JR",
+    color: "#A23B2E",
+    preview: "Just wanted to check up and see if you still wanted lessons.",
+    timestamp: "Today 05:36",
+    unread: 0,
+  },
+  {
+    id: "th_5",
+    contactName: "Dimitris",
+    relation: "Parent of Dimitris",
+    initials: "DA",
+    color: "#234D3A",
+    preview: "Hi, I'm Sami and I study Electronics and Computer Engineering...",
+    timestamp: "Aug 6",
+    unread: 0,
+  },
+];
+
+export const matchRequests: MatchRequest[] = [
+  {
+    id: "rq_1",
+    parentName: "Fiona R.",
+    studentName: "Noah",
+    subject: "Statistics",
+    level: "University",
+    preferredTimes: ["Tue 6:00–7:00pm", "Thu 6:00–7:00pm"],
+    note: "Struggling with hypothesis testing ahead of resits.",
+  },
+  {
+    id: "rq_2",
+    parentName: "Priya M.",
+    studentName: "Ishaan",
+    subject: "Economics",
+    level: "A Level",
+    preferredTimes: ["Mon 5:00–6:00pm"],
+  },
+  {
+    id: "rq_3",
+    parentName: "Chloe D.",
+    studentName: "Freddie",
+    subject: "Maths",
+    level: "GCSE",
+    preferredTimes: ["Wed 4:30–5:30pm", "Sat 10:00–11:00am"],
+  },
+];
+
+export const recordings: Recording[] = [
+  {
+    id: "rec_1",
+    bookingId: "bk_1",
+    studentName: "Dimitris A.",
+    subject: "Economics",
+    level: "University",
+    date: "2026-08-07",
+    durationMin: 52,
+    watched: true,
+  },
+  {
+    id: "rec_2",
+    bookingId: "bk_2",
+    studentName: "Theo B.",
+    subject: "Maths",
+    level: "GCSE",
+    date: "2026-08-05",
+    durationMin: 47,
+    watched: false,
+  },
+  {
+    id: "rec_3",
+    bookingId: "bk_3",
+    studentName: "Pravina S.",
+    subject: "Economics",
+    level: "A Level",
+    date: "2026-07-31",
+    durationMin: 55,
+    watched: true,
+  },
+];
+
+export const resources: Resource[] = [
+  { id: "rs_1", title: "Elasticity — worked past-paper questions", subject: "Economics", type: "Question bank", updatedAt: "3 Aug 2026" },
+  { id: "rs_2", title: "AQA Macro model answers, cross-marked", subject: "Economics", type: "Mark scheme", updatedAt: "22 Jul 2026" },
+  { id: "rs_3", title: "LMS adaptive filtering — intro slides", subject: "Signal Processing", type: "Slide deck", updatedAt: "14 Jul 2026" },
+  { id: "rs_4", title: "Hypothesis testing crib sheet", subject: "Statistics", type: "Worksheet", updatedAt: "9 Jul 2026" },
+];

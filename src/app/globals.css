@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #F3F5EF;
+  --paper-raised: #FFFFFF;
+  --ink: #16213E;
+  --ink-soft: #5B6472;
+  --line: #E1E5D9;
+
+  --brand: #234D3A;
+  --brand-strong: #14302380;
+  --brand-strong-solid: #14251E;
+  --brand-soft: #E4EEE6;
+
+  --amber: #C1832B;
+  --amber-soft: #F7E9CE;
+
+  --brick: #A23B2E;
+  --brick-soft: #F5E1DD;
+
+  --slate: #48586B;
+  --slate-soft: #E7EAF0;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong-solid);
+  --color-brand-soft: var(--brand-soft);
+
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+
+  --color-brick: var(--brick);
+  --color-brick-soft: var(--brick-soft);
+
+  --color-slate: var(--slate);
+  --color-slate-soft: var(--slate-soft);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jbmono);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Signature element: the ink-stamp status badge.
+   A rotated, double-ring badge used for availability / confirmation
+   states across the app -- stands in for a tutor's own "top mark". */
+.stamp {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  transform: rotate(-2.5deg);
+  box-shadow: 0 0 0 3px var(--paper-raised), 0 0 0 4px currentColor;
+  background: transparent;
+}
+
+.stamp-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  display: inline-block;
+}
+
+.grain {
+  background-image: radial-gradient(currentColor 0.6px, transparent 0.6px);
+  background-size: 14px 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
